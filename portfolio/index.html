@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fardeen</title>
+  <style>
+    /* ==== Base Reset & Shared Styles ==== */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+}
+
+/* ==== Layout for Home.jsx ==== */
+.split-layout {
+  display: flex;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.form-column,
+.preview-column {
+  flex: 1;
+  min-width: 0;
+}
+
+.preview-column {
+  background: #fff;
+  border-radius: 6px;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  overflow-y: auto;
+}
+
+/* ==== Container for Preview.jsx ==== */
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1.5rem 2rem;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+/* ==== Section Spacing Improvements ==== */
+.container > header,
+.container > main {
+  margin-bottom: 2rem;
+}
+
+/* ==== Typography & Forms ==== */
+.page-title {
+  color: var(--accent, #0077cc);
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.form-row {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  color: var(--accent, #0077cc);
+  margin-bottom: 0.25rem;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* ==== Buttons ==== */
+.btn-primary {
+  background: var(--accent, #0077cc);
+  color: #fff;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: #ccc;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ================================ */
+/* Theme 1 CSS */
+.theme1 {
+  --accent: #0077cc;
+  --bg: #ffffff;
+  --text: #222222;
+  --max-width: 900px;
+  --font-main: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  line-height: 1.6;
+}
+.theme1 * { box-sizing: border-box; }
+.theme1 header {
+  text-align: center;
+  padding: 2rem 1rem 1.5rem;
+  border-bottom: 4px solid var(--accent);
+}
+.theme1 header h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.theme1 header p {
+  margin: 0.4rem 0 1rem;
+  font-size: 1.2rem;
+  color: #555;
+}
+.theme1 .social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.theme1 .social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  transition: background 0.3s ease;
+}
+.theme1 .social-links a:hover { background-color: #005fa3; }
+.theme1 .social-links img { width: 20px; height: 20px; }
+.theme1 main {
+  max-width: var(--max-width);
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+.theme1 .project {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 2rem;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+.theme1 .project img {
+  width: 100%;
+  max-width: 100%;
+  max-height: 300px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  display: block;
+}
+
+.theme1 .project-info h2 {
+  margin-top: 0;
+  color: var(--accent);
+}
+.theme1 .project-info a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: #fff;
+  background-color: var(--accent);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.theme1 .project-info a:hover { opacity: 0.85; }
+.theme1 footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #777;
+  border-top: 1px solid #eee;
+}
+@media (min-width: 700px) {
+  .theme1 .project { flex-direction: row; gap: 2rem; }
+  .theme1 .project img { width: 50%; }
+  .theme1 .project-info { flex: 1; }
+}
+
+/* ================================ */
+/* Theme 2 CSS */
+.theme2 {
+  --accent: #ff4081;
+  --bg: #121212;
+  --text: #f4f4f4;
+  --font-main: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  line-height: 1.6;
+}
+.theme2 * { box-sizing: border-box; }
+.theme2 .hero {
+  text-align: center;
+  padding: 3rem 1rem;
+  background-color: var(--accent);
+  color: white;
+}
+.theme2 .hero h1 { margin: 0; font-size: 2.5rem; }
+.theme2 .hero p { margin-top: 0.5rem; font-size: 1.2rem; }
+.theme2 .projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+}
+.theme2 .project {
+  background-color: #1e1e1e;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.theme2 .project h2 {
+  margin-top: 0;
+  color: var(--accent);
+}
+.theme2 .project img {
+  width: 100%;
+  max-width: 100%;
+  max-height: 300px;
+  height: auto;
+  object-fit: contain;
+  margin: 1rem 0;
+  border-radius: 6px;
+  display: block;
+}
+.theme2 .project a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: #fff;
+  background-color: var(--accent);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.theme2 .project a:hover { opacity: 0.85; }
+.theme2 footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #aaa;
+  border-top: 1px solid #333;
+}
+@media (min-width: 700px) {
+  .theme2 .projects { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1000px) {
+  .theme2 .projects { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ================================ */
+/* Theme 3 CSS */
+.theme3 {
+  --accent: #ff9800;
+  --bg: #fafafa;
+  --text: #222;
+  --font-main: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  line-height: 1.6;
+}
+.theme3 * { box-sizing: border-box; }
+.theme3 header {
+  text-align: center;
+  padding: 2rem 1rem 1.5rem;
+  border-bottom: 4px solid var(--accent);
+}
+.theme3 header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  color: var(--accent);
+}
+.theme3 header p {
+  margin: 0.5rem 0 0;
+  font-size: 1.1rem;
+  color: #555;
+}
+.theme3 .grid-container {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+}
+
+.theme3 .card {
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.theme3 .card-header {
+  background-color: var(--accent);
+  color: white;
+  padding: 0.75rem 1rem;
+}
+
+.theme3 .card-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.theme3 .card p {
+  padding: 1rem;
+  flex-grow: 1;
+}
+
+.theme3 .card img {
+  max-width: 100%;
+  max-height: 300px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.theme3 .card a {
+  display: inline-block;
+  margin: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--accent);
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+  text-align: center;
+}
+
+.theme3 .card a:hover {
+  opacity: 0.85;
+}
+
+.theme3 footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #777;
+  border-top: 1px solid #ddd;
+}
+
+/* Responsive layouts */
+@media (min-width: 700px) {
+  .theme3 .grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .theme3 .grid-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ================================ */
+/* Global Form Control Visibility Fix */
+input,
+textarea,
+select {
+  background-color: #fff;
+  color: #000;
+}
+
+.theme2 input,
+.theme2 textarea,
+.theme2 select {
+  background-color: #222;
+  color: #fff;
+}
+
+/* ================================ */
+/* Image Resizing Fixes for Theme 1 and Theme 2 */
+.theme1 .project img {
+  max-width: 100%;
+  max-height: 300px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+}
+
+.theme2 .project img {
+  max-width: 100%;
+  max-height: 300px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ================================ */
+/* Card Link Styling (applies to all themes) */
+.card a {
+  display: inline-block;
+  margin: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--accent);
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+  text-align: center;
+}
+
+.card a:hover {
+  opacity: 0.85;
+}
+
+/* ================================ */
+/* Optional Footer Styling */
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #777;
+  border-top: 1px solid #ddd;
+  margin-top: 2rem;
+}
+
+/* ================================ */
+/* Theme 3 Grid Padding Enhancement */
+.theme3 .grid-container {
+  padding: 2rem 1rem;
+}
+
+/* ==== Project Section Styling ==== */
+.project-section {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: #fefefe;
+}
+
+/* Add spacing between inputs */
+.project-section input,
+.project-section textarea {
+  margin-bottom: 0.75rem;
+}
+
+/* ==== Button Spacing ==== */
+.project-section button {
+  margin-top: 0.5rem;
+  margin-right: 0.5rem;
+}
+
+.add-project-btn {
+  margin-top: 1rem;
+}
+
+    :root { --accent: #0063cc }
+  </style>
+</head>
+<body class="container theme1">
+  <header>
+    <h1>Fardeen</h1>
+    <p>Computer science student passionate about web development and design.</p>
+    <p>Email: fardeenfarrukh1412@gmail.com</p>
+    <p>GitHub: https://github.com/fardeen</p>
+    <p>LinkedIn: https://linkedin.com/in/fardeen</p>
+  </header>
+  <main>
+    
+      
+        <div class="project">
+          <img src="images/Test_Image.avif" alt="Personal Portfolio Website" />
+          <div class="project-info">
+            <h2>Personal Portfolio Website</h2>
+            <p>A responsive portfolio site built with React and Vite, showcasing my projects and skills.</p>
+            <a href="https://fardeen.dev" target="_blank" rel="noopener">Visit</a>
+          </div>
+        </div>
+      
+    
+  </main>
+</body>
+</html>
