@@ -96,7 +96,7 @@ A short walkthrough video is included in the final submission, showcasing:
 - Theme selection and accent color
 - ZIP generation and site structure
 - Dark mode toggle
-Watch the full walkthrough here: [YouTube Demo](https://www.youtube.com/watch?v=YOUR_VIDEO_ID)
+Watch the full walkthrough here: [YouTube Demo](https://www.youtube.com/watch?v=kHp0Zxi8vEw)
 
 
 ---
